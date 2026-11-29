@@ -6,8 +6,9 @@
   <meta name="keywords" content="">
 
   <!-- Favicons -->
-  <link href="{{ asset('template-karyawan/assets/img/favicon.png') }}" rel="icon">
-  <link href="{{ asset('template-karyawan/assets/img/apple-touch-icon.png') }}" rel="apple-touch-icon">
+  <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+  <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('favicon.png') }}">
+  <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -51,14 +52,16 @@
       --bs-btn-active-bg: var(--accent-color);
       --bs-btn-active-border-color: var(--accent-color);
     }
-html {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
 
-html::-webkit-scrollbar,
-body::-webkit-scrollbar {
-  display: none;
-}
+    /* Sembunyikan scrollbar di kanan halaman (halaman tetap bisa di-scroll) */
+    html {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+    }
   </style>
 </head>
