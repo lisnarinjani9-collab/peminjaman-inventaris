@@ -39,7 +39,7 @@ class PeminjamanController extends Controller
             $aset = Asset::findOrFail($id);  // findOrFail buat nyari data id
             if ($request->jumlah[$i] > $aset->stok_tersedia) {
                 return back()->withInput()->with('error', 'Jumlah ' . $aset->nama . ' melebihi stok yang tersedia');
-            }
+            }   
         }
 
         $peminjaman = Borrowing::create([

@@ -55,6 +55,8 @@ class AsetController extends Controller
     public function edit($id)
     {
         $aset = Asset::findOrFail($id);
+        //findOrFail itu mencari data berdasarkan id, kalau tidak ditemukan otomatis muncul halaman 404,
+        // jadi tidak lanjut dengan data kosong dan tidak error."
         $kategori = Category::all();
         return view('admin_ga.pages.aset.update', compact('aset', 'kategori'));
     }

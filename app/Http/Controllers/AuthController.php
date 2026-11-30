@@ -30,6 +30,7 @@ class AuthController extends Controller
             'password' => 'Password',
         ]);
 
+        //kalau isian salah, balik ke form bawa pesan error (email tetap keisi, password nggak)
         if ($validator->fails()) {
             return redirect()->back()->withInput($request->only('email'))->withErrors($validator->errors());
         }
