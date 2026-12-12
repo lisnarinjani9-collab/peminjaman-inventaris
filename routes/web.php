@@ -24,7 +24,6 @@ Route::get('/', function () {
 Route::prefix('login')->group(function () {
     Route::get('/', [LoginController::class, 'index'])->name('login');
     Route::post('/', [LoginController::class, 'authenticate'])->name('authenticate');
-    
 });
 
 // logout
