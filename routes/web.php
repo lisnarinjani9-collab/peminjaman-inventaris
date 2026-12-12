@@ -29,7 +29,6 @@ Route::prefix('login')->group(function () {
 // logout
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
-
 // admin GA
 Route::prefix('admin')->as('admin.')->middleware('admin_ga')->group(function () {
     Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
