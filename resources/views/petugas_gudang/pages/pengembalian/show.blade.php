@@ -63,6 +63,11 @@
     </div>
 
     <div class="mb-3">
+        <label class="form-label-custom">Denda</label>
+        <input type="text" class="form-control-custom" value="Rp {{ number_format($peminjaman->returnLog->denda, 0, ',', '.') }}" readonly>
+    </div>
+
+    <div class="mb-3">
         <label class="form-label-custom">Catatan</label>
         <textarea class="form-control-custom" rows="3" readonly>{{ $peminjaman->returnLog->catatan }}</textarea>
     </div>

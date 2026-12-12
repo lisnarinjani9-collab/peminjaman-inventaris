@@ -11,10 +11,11 @@ class ReturnLog extends Model
 
     protected $table = 'return_logs';
 
-    protected $fillable = [
+     protected $fillable = [
         'peminjaman_id',
         'diverifikasi_oleh',
         'kondisi_kembali',
+        'denda',
         'catatan',
     ];
 

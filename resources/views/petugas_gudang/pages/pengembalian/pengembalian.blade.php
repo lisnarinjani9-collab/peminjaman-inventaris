@@ -21,6 +21,7 @@
                     <th>Tanggal Pinjam</th>
                     <th>Tanggal Kembali</th>
                     <th>Status</th>
+                    <th>Denda</th>
                     <th class="text-center">Aksi</th>
                 </tr>
             </thead>
@@ -44,6 +45,13 @@
                         @endif
                     </td>
                     <td>
+                        @if ($item->returnLog && $item->returnLog->denda > 0)
+                        <span class="text-danger fw-semibold">Rp {{ number_format($item->returnLog->denda, 0, ',', '.') }}</span>
+                        @else
+                        -
+                        @endif
+                    </td>
+                    <td>
                         <div class="d-flex justify-content-center gap-1">
                             @if ($item->status == 'dipinjam')
                             <a href="{{ route('petugas.pengembalian.verifikasi', $item->id) }}" class="table-btn-action" title="Verifikasi Pengembalian"><i class="bi bi-check-circle"></i></a>
@@ -55,7 +63,7 @@
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="7" class="text-center">Tidak ada aset yang sedang dipinjam</td>
+                    <td colspan="8" class="text-center">Tidak ada aset yang sedang dipinjam</td>
                 </tr>
                 @endforelse
             </tbody>

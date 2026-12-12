@@ -19,6 +19,7 @@ return new class extends Migration
             $table->string('password', 255);
             $table->enum('role', ['admin_ga', 'petugas_gudang', 'karyawan'])->default('karyawan');
             $table->string('divisi', 100)->nullable();
+            
             $table->rememberToken();
             $table->timestamps();
         });

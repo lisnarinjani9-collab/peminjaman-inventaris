@@ -129,6 +129,15 @@
                   <small class="text-muted">Diperiksa oleh</small><br>
                   {{ $peminjaman->returnLog->petugas->nama }}
                 </div>
+
+                <!-- Denda, hanya muncul kalau ada -->
+                @if ($peminjaman->returnLog->denda > 0)
+                <div class="col-12">
+                  <small class="text-muted">Denda</small><br>
+                  <span class="fw-semibold text-danger">Rp {{ number_format($peminjaman->returnLog->denda, 0, ',', '.') }}</span>
+                </div>
+                @endif
+
                 @if ($peminjaman->returnLog->catatan)
                 <div class="col-12">
                   <small class="text-muted">Catatan petugas</small><br>

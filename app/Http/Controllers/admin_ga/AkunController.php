@@ -36,19 +36,19 @@ class AkunController extends Controller
             'nama' => $request->nama,
             'email' => $request->email,
             'divisi' => $request->divisi,
+
             'role' => $request->role,
             'password' => Hash::make($request->password),
         ]);
 
         return redirect()->route('admin.akun')->with('success', 'Akun berhasil dibuat');
     }
-    
+
     public function destroy(User $akun)
     {
         if ($akun->role == 'admin_ga') {
             abort(404);
         }
-
         $akun->delete();
         return redirect()->route('admin.akun')->with('success', 'Akun berhasil dihapus');
     }

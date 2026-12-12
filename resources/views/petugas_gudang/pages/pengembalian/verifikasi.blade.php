@@ -64,6 +64,11 @@
             </select>
         </div>
 
+        <div class="mb-3" id="kolom-denda" style="display: none;">
+            <label class="form-label-custom" for="denda">Denda</label>
+            <input type="number" class="form-control-custom" name="denda" id="denda" min="0" placeholder="Contoh: 500000">
+        </div>
+
         <div class="mb-3">
             <label class="form-label-custom" for="catatan">Catatan (opsional)</label>
             <textarea class="form-control-custom" name="catatan" id="catatan" rows="3" placeholder="Contoh: lensa tergores, kabel hilang"></textarea>
@@ -79,4 +84,19 @@
         </div>
     </form>
 </div>
+
+<script>
+    const kondisi = document.getElementById('kondisi_kembali');
+    const kolomDenda = document.getElementById('kolom-denda');
+
+    // tiap pilihan kondisi berubah, cek: kalau bukan 'baik' tampilkan kolom denda
+    kondisi.addEventListener('change', function () {
+        if (kondisi.value == 'rusak_ringan' || kondisi.value == 'rusak_berat') {
+            kolomDenda.style.display = 'block';
+        } else {
+            kolomDenda.style.display = 'none';
+            document.getElementById('denda').value = ''; // kosongkan kalau disembunyikan lagi
+        }
+    });
+</script>
 @endsection
